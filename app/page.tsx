@@ -1,7 +1,8 @@
-// Default Server Component. No "use client" directive — this whole file runs
-// on the server. The HTML it emits ships zero React JS for this subtree.
+// Server Component shell. The interactive widget below is a leaf client
+// island — only its file is hydrated in the browser.
 
 import { fetchStats } from "./lib/data";
+import { RefreshCounter } from "./components/refresh-counter";
 
 export default async function HomePage() {
   const stats = await fetchStats();
@@ -10,8 +11,9 @@ export default async function HomePage() {
     <main>
       <h1>Dashboard</h1>
       <p>
-        Lesson 1 baseline. This page is a Server Component, fetched and
-        rendered on the server with no client-side React for this subtree.
+        Lesson 2. The shell, the heading, and the stats are still Server
+        Component output. The counter below is a leaf <code>{`'use client'`}</code>
+        island.
       </p>
 
       <h2>Stats</h2>
@@ -23,9 +25,11 @@ export default async function HomePage() {
         ))}
       </ul>
 
+      <RefreshCounter />
+
       <p style={{ color: "#666", fontSize: "0.9rem" }}>
-        Open devtools network tab — no client JS bundle was fetched for the
-        stats above. The HTML is the final UI.
+        The stats list ships no JS. Only <code>refresh-counter.tsx</code> and
+        its React runtime are sent to the browser.
       </p>
     </main>
   );
