@@ -1,10 +1,11 @@
 // Server Component shell. Fast data renders immediately; the slow activity
-// query streams in later through <Suspense>.
+// query streams; the note form submits via a Server Action — no fetch().
 
 import { Suspense } from "react";
 import { fetchStats } from "./lib/data";
 import { RefreshCounter } from "./components/refresh-counter";
 import { ActivityFeedServer } from "./components/activity-feed-server";
+import { NoteForm } from "./components/note-form";
 
 export default async function HomePage() {
   const stats = await fetchStats();
@@ -13,9 +14,8 @@ export default async function HomePage() {
     <main>
       <h1>Dashboard</h1>
       <p>
-        Lesson 4. Stats render right away. The slower activity feed is wrapped
-        in <code>&lt;Suspense&gt;</code> and streams to the browser later —
-        without holding the rest of the page hostage.
+        Lesson 5. Stats render right away. The slow activity feed streams.
+        The note form posts through a Server Action — no fetch, no API route.
       </p>
 
       <h2>Stats</h2>
@@ -32,6 +32,8 @@ export default async function HomePage() {
       <Suspense fallback={<p style={{ color: "#888" }}>Loading activity…</p>}>
         <ActivityFeedServer />
       </Suspense>
+
+      <NoteForm />
     </main>
   );
 }
