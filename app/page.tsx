@@ -1,19 +1,22 @@
-// Server Component shell. The interactive widget below is a leaf client
-// island — only its file is hydrated in the browser.
+// Server Component shell. It fetches both data sources on the server and
+// passes them down — the client leaves receive props, not endpoint URLs.
 
-import { fetchStats } from "./lib/data";
+import { fetchStats, fetchRecentActivity } from "./lib/data";
 import { RefreshCounter } from "./components/refresh-counter";
+import { ActivityFeed } from "./components/activity-feed";
 
 export default async function HomePage() {
-  const stats = await fetchStats();
+  const [stats, activity] = await Promise.all([
+    fetchStats(),
+    fetchRecentActivity(),
+  ]);
 
   return (
     <main>
       <h1>Dashboard</h1>
       <p>
-        Lesson 2. The shell, the heading, and the stats are still Server
-        Component output. The counter below is a leaf <code>{`'use client'`}</code>
-        island.
+        Lesson 3. Server fetches once, then hands serialized data to the
+        client leaf via props — no double round-trip, no browser-side fetch.
       </p>
 
       <h2>Stats</h2>
@@ -27,10 +30,7 @@ export default async function HomePage() {
 
       <RefreshCounter />
 
-      <p style={{ color: "#666", fontSize: "0.9rem" }}>
-        The stats list ships no JS. Only <code>refresh-counter.tsx</code> and
-        its React runtime are sent to the browser.
-      </p>
+      <ActivityFeed items={activity} />
     </main>
   );
 }
